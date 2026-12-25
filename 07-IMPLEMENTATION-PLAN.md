@@ -14,7 +14,7 @@ Finish and verify each phase before the next.
 | 7. Insight | Charts, weekly and monthly review, search | Every kind has a working chart |
 | 8. Safety | Export, import, delete data, settings | Export restores into an empty app |
 | 9. Reminders | In-app due list, then web push | A test reminder arrives on the phone |
-| 10. Polish | Performance with 50,000 entries, accessibility, end-to-end tests, README, MIT licence | All "Done when" items in the overview pass |
+| 10. Polish | Performance with 50,000 entries, accessibility, end-to-end tests, README | All "Done when" items in the overview pass |
 
 Start using the app yourself after phase 3, and note problems in `PROGRESS.md`.
 

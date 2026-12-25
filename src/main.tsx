@@ -7,6 +7,9 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 import './ui/theme.css';
 import { App } from './app/App';
+import { ensureStarterData } from './core/db';
+
+void ensureStarterData();
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {

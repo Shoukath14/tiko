@@ -1,0 +1,18 @@
+-- Optional pg_cron schedule for send-reminders Edge Function.
+-- Enable pg_cron & pg_net in Supabase Dashboard -> Database -> Extensions,
+-- then replace <PROJECT_REF> and <ANON_OR_SERVICE_KEY> and run:
+--
+-- select cron.schedule(
+--   'tiko-send-reminders',
+--   '* * * * *',
+--   $$
+--   select net.http_post(
+--     url := 'https://<PROJECT_REF>.supabase.co/functions/v1/send-reminders',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'Authorization', 'Bearer <SERVICE_ROLE_KEY>'
+--     ),
+--     body := '{}'::jsonb
+--   );
+--   $$
+-- );

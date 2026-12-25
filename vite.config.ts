@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/tiko.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
+      includeAssets: ['icons/tiko.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'sw-push.js'],
       manifest: {
         name: 'Tiko',
         short_name: 'Tiko',
@@ -36,13 +36,20 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        importScripts: ['/sw-push.js'],
       },
     }),
   ],
   test: {
+    include: ['tests/**/*.{test,spec}.{ts,tsx}'],
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     globals: true,
     css: true,
+    pool: 'forks',
+    isolate: false,
+    fileParallelism: false,
+    maxWorkers: 1,
+    testTimeout: 30000,
   },
 });

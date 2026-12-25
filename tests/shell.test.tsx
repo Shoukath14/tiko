@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../src/app/App';
 
@@ -11,23 +12,27 @@ function firstOf(elements: HTMLElement[]): HTMLElement {
 }
 
 describe('Tiko navigation shell', () => {
+  beforeEach(() => {
+    window.history.pushState({}, '', '/');
+  });
+
   it('renders Today screen by default and navigates across top-level routes', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
 
     await user.click(firstOf(screen.getAllByRole('link', { name: 'All' })));
-    expect(screen.getByRole('heading', { name: 'All' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'All' })).toBeInTheDocument();
 
     await user.click(firstOf(screen.getAllByRole('link', { name: 'Goals' })));
-    expect(screen.getByRole('heading', { name: 'Goals' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Goals' })).toBeInTheDocument();
 
     await user.click(firstOf(screen.getAllByRole('link', { name: 'Review' })));
-    expect(screen.getByRole('heading', { name: 'Review' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Review' })).toBeInTheDocument();
 
     await user.click(firstOf(screen.getAllByRole('link', { name: 'Settings' })));
-    expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument();
   });
 
   it('opens and closes the Quick Add modal', async () => {
@@ -35,7 +40,7 @@ describe('Tiko navigation shell', () => {
     render(<App />);
 
     await user.click(firstOf(screen.getAllByRole('button', { name: 'Quick add entry' })));
-    expect(screen.getByRole('dialog', { name: 'Quick Add' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Quick Add' })).toBeInTheDocument();
 
     await user.click(firstOf(screen.getAllByRole('button', { name: 'Close' })));
     expect(screen.queryByRole('dialog', { name: 'Quick Add' })).not.toBeInTheDocument();
@@ -46,10 +51,12 @@ describe('Tiko navigation shell', () => {
     render(<App />);
 
     await user.click(firstOf(screen.getAllByRole('link', { name: 'Settings' })));
-    const blueButton = screen.getByRole('button', { name: 'Blue' });
+    const blueButton = await screen.findByRole('button', { name: 'Blue' });
     await user.click(blueButton);
 
-    expect(document.documentElement.getAttribute('data-accent')).toBe('blue');
-    expect(blueButton).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(() => {
+      expect(document.documentElement.getAttribute('data-accent')).toBe('blue');
+      expect(blueButton).toHaveAttribute('aria-pressed', 'true');
+    });
   });
 });
